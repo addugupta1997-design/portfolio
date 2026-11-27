@@ -1,0 +1,14 @@
+node_modules/
+.tanstack/
+.vercel/
+.grok/
+.node_modules.lock
+/.env
+/.env.*
+!/.env.example
+/screenshots/
+/attachments/
+/artifacts/
+/dist/
+/coverage/
+/AGENTS.md
