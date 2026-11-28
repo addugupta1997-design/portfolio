@@ -588,7 +588,7 @@ html.has-cursor .cursor-dot {
 }
 
 .toolkit-perspective {
-  perspective: 1200px;
+  perspective: 900px;
   perspective-origin: 50% 35%;
 }
 
@@ -630,9 +630,9 @@ html.has-cursor .cursor-dot {
   background: var(--color-surface);
   border: 1px solid var(--color-line);
   box-shadow:
-    inset 0 1px 0 rgb(245 245 245 / 0.05),
-    0 10px 18px -14px rgb(0 0 0 / 0.9);
-  transform: rotateX(1.5deg);
+    inset 0 1px 0 rgb(245 245 245 / 0.06),
+    0 16px 22px -12px rgb(0 0 0 / 1);
+  transform: rotateX(6deg);
   transition:
     transform 180ms ease,
     border-color 180ms ease,
@@ -653,11 +653,11 @@ html.has-cursor .cursor-dot {
 
 .tool-plate:hover,
 .tool-plate:focus-visible {
-  transform: rotateX(1.5deg) translateZ(14px);
+  transform: rotateX(6deg) translateZ(14px);
   border-color: var(--color-fg);
   box-shadow:
-    inset 0 1px 0 rgb(245 245 245 / 0.08),
-    0 18px 26px -16px rgb(0 0 0 / 1);
+    inset 0 1px 0 rgb(245 245 245 / 0.1),
+    0 24px 30px -14px rgb(0 0 0 / 1);
 }
 
 .tool-plate:hover .tool-plate-note,
@@ -665,41 +665,45 @@ html.has-cursor .cursor-dot {
   color: var(--color-fg);
 }
 
-.tool-plate:hover::after,
-.tool-plate:focus-visible::after {
+.toolkit-deck.is-swept .tool-plate::after {
+  animation: tool-specular 720ms ease-out 1 both;
+  animation-delay: calc(var(--plate-index, 0) * 60ms);
+}
+
+.toolkit-deck .tool-plate:hover::after,
+.toolkit-deck .tool-plate:focus-visible::after {
   animation: tool-specular 720ms ease-out 1;
 }
 
 @media (hover: none) {
   .tool-plate:active {
-    transform: rotateX(1.5deg) translateZ(6px);
+    transform: rotateX(6deg) translateZ(6px);
   }
 }
 
-.toolkit-entry-sweep {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(105deg, transparent 42%, rgb(245 245 245 / 0.06) 50%, transparent 58%);
-  background-size: 250% 100%;
-  background-position: 130% 0;
-  background-repeat: no-repeat;
-}
+@media (max-width: 699px) {
+  .tool-plate {
+    min-height: 8rem;
+    padding: 0.875rem;
+  }
 
-.toolkit-entry-sweep.is-active {
-  animation: toolkit-entry-sweep 900ms ease-out 1 both;
+  .tool-plate h4 {
+    margin-top: 1.25rem;
+  }
+
+  .tool-plate-note {
+    margin-top: 0.5rem;
+  }
 }
 
 @keyframes tool-plate-in {
   from {
     opacity: 0.55;
-    transform: rotateX(1.5deg) translateY(6px);
+    transform: rotateX(6deg) translateY(6px);
   }
   to {
     opacity: 1;
-    transform: rotateX(1.5deg);
+    transform: rotateX(6deg);
   }
 }
 
@@ -714,20 +718,6 @@ html.has-cursor .cursor-dot {
   100% {
     opacity: 0;
     transform: translateX(60%);
-  }
-}
-
-@keyframes toolkit-entry-sweep {
-  0% {
-    opacity: 0;
-    background-position: 130% 0;
-  }
-  25% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    background-position: -30% 0;
   }
 }
 
@@ -759,8 +749,9 @@ html.has-cursor .cursor-dot {
   }
 
   .tool-plate::after,
-  .toolkit-entry-sweep,
-  .toolkit-entry-sweep.is-active {
+  .toolkit-deck.is-swept .tool-plate::after,
+  .toolkit-deck .tool-plate:hover::after,
+  .toolkit-deck .tool-plate:focus-visible::after {
     animation: none;
     opacity: 0;
   }

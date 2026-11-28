@@ -18,7 +18,7 @@ export function ToolkitSection() {
   const deck = useRef<HTMLDivElement>(null);
   const visible = active === "all" ? toolkitGroups : toolkitGroups.filter((group) => group.id === active);
 
-  // One entry sweep only; the observer disconnects after the first intersection.
+  // One entry streak only; the observer disconnects after the first intersection.
   useEffect(() => {
     const element = section.current;
     if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -34,6 +34,13 @@ export function ToolkitSection() {
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
+
+  // Drop the entry class once the one-shot streak ends so hover can replay it cleanly.
+  useEffect(() => {
+    if (!swept) return;
+    const timer = window.setTimeout(() => setSwept(false), 1200);
+    return () => window.clearTimeout(timer);
+  }, [swept]);
 
   // Same restrained pointer follow as the hero sculpture — the whole deck, never individual plates.
   useEffect(() => {
@@ -119,7 +126,7 @@ export function ToolkitSection() {
       </div>
 
       <div className="toolkit-perspective mt-10">
-        <div ref={deck} id="toolkit-rows" className="toolkit-deck">
+        <div ref={deck} id="toolkit-rows" className={cn("toolkit-deck", swept && "is-swept")}>
           {visible.map((group) => (
             <div key={`${active}-${group.id}`} className="toolkit-group mt-8 first:mt-0">
               <h3 className="text-label text-muted uppercase">{group.label}</h3>
@@ -131,10 +138,7 @@ export function ToolkitSection() {
                     className="tool-plate"
                     style={{ "--plate-index": index } as CSSProperties}
                   >
-                    <div className="flex items-baseline justify-between gap-3 font-mono text-label uppercase text-muted">
-                      <span>{padded(index + 1)}</span>
-                      <span>{group.label}</span>
-                    </div>
+                    <div className="font-mono text-label uppercase text-muted">{padded(index + 1)}</div>
                     <h4 className="mt-8 text-2xl font-medium tracking-tight">{item.name}</h4>
                     <p className="tool-plate-note mt-3 text-sm leading-relaxed text-muted">{item.note}</p>
                   </article>
@@ -142,7 +146,6 @@ export function ToolkitSection() {
               </div>
             </div>
           ))}
-          <div className={cn("toolkit-entry-sweep", swept && "is-active")} aria-hidden="true" />
         </div>
       </div>
     </section>
