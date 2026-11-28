@@ -587,43 +587,182 @@ html.has-cursor .cursor-dot {
     color 180ms ease;
 }
 
-.tool-row {
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease;
+.toolkit-perspective {
+  perspective: 1200px;
+  perspective-origin: 50% 35%;
 }
 
-.tool-row:hover,
-.tool-row:focus-visible {
+.toolkit-deck {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--deck-x, 0deg)) rotateY(var(--deck-y, 0deg));
+}
+
+.toolkit-group {
+  transform-style: preserve-3d;
+}
+
+.toolkit-plates {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  transform-style: preserve-3d;
+}
+
+@media (min-width: 640px) {
+  .toolkit-plates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .toolkit-plates {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tool-plate {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 11rem;
+  padding: 1.25rem;
   background: var(--color-surface);
-  border-left-color: var(--color-fg);
-  transform: translateX(2px);
+  border: 1px solid var(--color-line);
+  box-shadow:
+    inset 0 1px 0 rgb(245 245 245 / 0.05),
+    0 10px 18px -14px rgb(0 0 0 / 0.9);
+  transform: rotateX(1.5deg);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+  animation: tool-plate-in 260ms ease-out backwards;
+  animation-delay: calc(var(--plate-index, 0) * 35ms);
 }
 
-.toolkit-rows {
-  animation: toolkit-in 180ms ease-out both;
+.tool-plate::after {
+  content: "";
+  position: absolute;
+  inset: -30% -70%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(105deg, transparent 42%, rgb(245 245 245 / 0.1) 50%, transparent 58%);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tool-tab,
-  .tool-row {
-    transition: none;
+.tool-plate:hover,
+.tool-plate:focus-visible {
+  transform: rotateX(1.5deg) translateZ(14px);
+  border-color: var(--color-fg);
+  box-shadow:
+    inset 0 1px 0 rgb(245 245 245 / 0.08),
+    0 18px 26px -16px rgb(0 0 0 / 1);
+}
+
+.tool-plate:hover .tool-plate-note,
+.tool-plate:focus-visible .tool-plate-note {
+  color: var(--color-fg);
+}
+
+.tool-plate:hover::after,
+.tool-plate:focus-visible::after {
+  animation: tool-specular 720ms ease-out 1;
+}
+
+@media (hover: none) {
+  .tool-plate:active {
+    transform: rotateX(1.5deg) translateZ(6px);
   }
-
-  .toolkit-rows {
-    animation: none;
-  }
 }
 
-@keyframes toolkit-in {
+.toolkit-entry-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(105deg, transparent 42%, rgb(245 245 245 / 0.06) 50%, transparent 58%);
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  background-repeat: no-repeat;
+}
+
+.toolkit-entry-sweep.is-active {
+  animation: toolkit-entry-sweep 900ms ease-out 1 both;
+}
+
+@keyframes tool-plate-in {
   from {
-    opacity: 0;
-    transform: translateY(4px);
+    opacity: 0.55;
+    transform: rotateX(1.5deg) translateY(6px);
   }
   to {
     opacity: 1;
+    transform: rotateX(1.5deg);
+  }
+}
+
+@keyframes tool-specular {
+  0% {
+    opacity: 0;
+    transform: translateX(-60%);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(60%);
+  }
+}
+
+@keyframes toolkit-entry-sweep {
+  0% {
+    opacity: 0;
+    background-position: 130% 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position: -30% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-tab {
+    transition: none;
+  }
+
+  .toolkit-perspective {
+    perspective: none;
+  }
+
+  .toolkit-deck {
     transform: none;
+  }
+
+  .toolkit-plates {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .tool-plate,
+  .tool-plate:hover,
+  .tool-plate:focus-visible,
+  .tool-plate:active {
+    transform: none;
+    box-shadow: none;
+    animation: none;
+    transition: border-color 180ms ease;
+  }
+
+  .tool-plate::after,
+  .toolkit-entry-sweep,
+  .toolkit-entry-sweep.is-active {
+    animation: none;
+    opacity: 0;
   }
 }
 
