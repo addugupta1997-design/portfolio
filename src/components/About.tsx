@@ -20,10 +20,9 @@ const principles = [
 
 export function About() {
   return (
-    <section id="about" className="bg-paper text-ink">
-      <div className="px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-        {/* Asymmetric 55 / 45 split — stacks to one column below lg */}
-        <div className="grid gap-12 lg:grid-cols-[55fr_45fr] lg:gap-x-14">
+    <section id="about" className="bg-paper py-20 text-ink lg:py-28">
+      <div className="px-5 sm:px-8 lg:px-12">
+        <div className="grid items-start gap-10 lg:grid-cols-[55fr_45fr] lg:gap-x-14">
           {/* ── Left column: copy + pillars ── */}
           <div>
             <div className="reveal">
@@ -60,31 +59,9 @@ export function About() {
             </ol>
           </div>
 
-          {/* ── Right column: portrait image slot ── */}
-          <div className="reveal">
-            {/*
-              PORTRAIT SLOT
-              ─────────────────────────────────────────────
-              To drop in your transparent cutout PNG later:
-                1. Save the file as `public/portrait.png`
-                2. Uncomment the <img> block below
-                3. Remove the "[ IMAGE PLACEHOLDER ]" span
-              The <img> is pre-styled via `.portrait-img` in src/styles.css:
-                filter: grayscale(100%) contrast(1.12);
-                object-fit: contain; object-position: bottom;
-                mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
-            */}
-            <div className="portrait-slot relative aspect-[4/5] w-full border border-ink/15">
-              <span className="absolute left-4 top-4 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/40">
-                Portrait / 01
-              </span>
-
-              {/* <img className="portrait-img" src="/portrait.png" alt="Aditya Gupta" /> */}
-
-              <span className="absolute inset-0 flex items-center justify-center font-mono text-[11px] uppercase tracking-[0.16em] text-ink/35">
-                [ Image placeholder ]
-              </span>
-            </div>
+          {/* ── Right column: frameless portrait. Swap `src` to drop in another image. ── */}
+          <div className="reveal -mb-20 flex items-end justify-center self-end lg:-mb-28 lg:justify-end lg:pr-8">
+            <img className="portrait-img" src="/portrait.png" alt="Aditya Gupta" />
           </div>
         </div>
       </div>

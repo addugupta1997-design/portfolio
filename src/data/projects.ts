@@ -26,8 +26,43 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "krishna-tracers",
+    slug: "neargrow-ads",
     number: "01",
+    title: "NearGrow Ads",
+    category: "Agency website",
+    summary:
+      "A digital presence for a New Delhi marketing practice — brand line, services, and a way to start a conversation.",
+    contribution: "Designed and developed the website.",
+    url: "https://www.neargrowads.com/",
+    technologies: ["React", "Vite"],
+    techNote:
+      "The production page loads a React vendor chunk and is built with Vite. That is the stack listed here.",
+    images: [
+      {
+        src: "/work/neargrow-ads-hero.jpg",
+        alt: "NearGrow Ads homepage with a light layout, green accent, and the headline about smarter digital marketing.",
+        caption: "Live homepage — opening view.",
+      },
+      {
+        src: "/work/neargrow-ads-detail.jpg",
+        alt: "Further down the NearGrow Ads homepage, showing more of the agency page.",
+        caption: "Live homepage — further down the page.",
+      },
+    ],
+    overview:
+      "NearGrow Ads describes itself as a digital marketing and AI automation agency based in India and working across markets. The brand line published on the site is “People · Ideas · Growth”, with the longer slogan “Building Brands Together”. Services named on the homepage include Google Business Profile, international and multi-location SEO, advertising, social, website development, content, AI automation, and consultation.",
+    objective:
+      "Build a business website where the brand idea and the list of services feel like one system — not a logo dropped onto a generic services template.",
+    designApproach:
+      "The live site is bright and structured: near-black type on white, a green accent, Plus Jakarta Sans for reading, and a mono face for small technical labels. The opening screen leads with the offer and a consultation action. Further down, the People / Ideas / Growth triad and a numbered service list carry the same voice. A session theme switch is part of the published interface.",
+    developmentApproach:
+      "I designed and developed the website. The shipped frontend is React, bundled with Vite. This page is about that website — its structure, its visual system, and the relationship between the brand line and the pages — not about campaign performance. I am not attaching client results or ratings to my contribution.",
+    challenges:
+      "Agency homepages tend to become a grid of identical service cards. The more interesting problem was letting “People, Ideas, Growth” stay readable while eight services remain findable. Holding those two scales — a short brand idea, then a clear index of work — was the lesson I took from building it.",
+  },
+  {
+    slug: "krishna-tracers",
+    number: "02",
     title: "Krishna Tracer",
     category: "Business website",
     summary:
@@ -62,7 +97,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tapgrow",
-    number: "02",
+    number: "03",
     title: "TapGrow",
     category: "Digital product",
     summary:
@@ -94,41 +129,6 @@ export const projects: Project[] = [
       "I designed and developed the website. The public build is a Vite frontend. On the site, recommendation logic is described as transparent TypeScript rather than an opaque model. I am not claiming rankings, revenue, or other business results — the product page itself says it does not guarantee search positions.",
     challenges:
       "A planner is easy to overdecorate until it looks like a dashboard of made-up success. The work was keeping the first view honest: a promise, a way to start, and a sample that is labeled as a sample. Organising assess → priorities → plan so a busy owner can see the shape of it was the main design problem.",
-  },
-  {
-    slug: "neargrow-ads",
-    number: "03",
-    title: "NearGrow Ads",
-    category: "Agency website",
-    summary:
-      "A digital presence for a New Delhi marketing practice — brand line, services, and a way to start a conversation.",
-    contribution: "Designed and developed the website.",
-    url: "https://www.neargrowads.com/",
-    technologies: ["React", "Vite"],
-    techNote:
-      "The production page loads a React vendor chunk and is built with Vite. That is the stack listed here.",
-    images: [
-      {
-        src: "/work/neargrow-ads-hero.jpg",
-        alt: "NearGrow Ads homepage with a light layout, green accent, and the headline about smarter digital marketing.",
-        caption: "Live homepage — opening view.",
-      },
-      {
-        src: "/work/neargrow-ads-detail.jpg",
-        alt: "Further down the NearGrow Ads homepage, showing more of the agency page.",
-        caption: "Live homepage — further down the page.",
-      },
-    ],
-    overview:
-      "NearGrow Ads describes itself as a digital marketing and AI automation agency based in India and working across markets. The brand line published on the site is “People · Ideas · Growth”, with the longer slogan “Building Brands Together”. Services named on the homepage include Google Business Profile, international and multi-location SEO, advertising, social, website development, content, AI automation, and consultation.",
-    objective:
-      "Build a business website where the brand idea and the list of services feel like one system — not a logo dropped onto a generic services template.",
-    designApproach:
-      "The live site is bright and structured: near-black type on white, a green accent, Plus Jakarta Sans for reading, and a mono face for small technical labels. The opening screen leads with the offer and a consultation action. Further down, the People / Ideas / Growth triad and a numbered service list carry the same voice. A session theme switch is part of the published interface.",
-    developmentApproach:
-      "I designed and developed the website. The shipped frontend is React, bundled with Vite. This page is about that website — its structure, its visual system, and the relationship between the brand line and the pages — not about campaign performance. I am not attaching client results or ratings to my contribution.",
-    challenges:
-      "Agency homepages tend to become a grid of identical service cards. The more interesting problem was letting “People, Ideas, Growth” stay readable while eight services remain findable. Holding those two scales — a short brand idea, then a clear index of work — was the lesson I took from building it.",
   },
 ];
 

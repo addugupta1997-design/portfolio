@@ -21,7 +21,44 @@ function canUseWebGL() {
 export function Contact() {
   const [interactive, setInteractive] = useState(false);
   const [reduce, setReduce] = useState(false);
+  const [copied, setCopied] = useState(false);
   const section = useRef<HTMLElement>(null);
+  const copyTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
+    };
+  }, []);
+
+  const copyEmail = async () => {
+    let success = false;
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      success = true;
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = EMAIL;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      try {
+        success = document.execCommand("copy");
+      } catch {
+        success = false;
+      }
+      field.remove();
+    }
+    if (!success) return;
+    setCopied(true);
+    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => {
+      setCopied(false);
+      copyTimer.current = null;
+    }, 2200);
+  };
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -75,12 +112,25 @@ export function Contact() {
             who enjoy creating.
           </p>
           <p className="mt-10 text-label text-muted uppercase">Aditya Gupta</p>
-          <a
-            href={`mailto:${EMAIL}`}
-            className="mt-3 block max-w-full text-2xl font-medium tracking-tight break-all hover:text-metal sm:text-4xl"
-          >
-            {EMAIL}
-          </a>
+          <div className="relative mt-3">
+            <button
+              type="button"
+              aria-label="Copy email address"
+              onClick={copyEmail}
+              className="block max-w-full text-left text-2xl font-medium tracking-tight break-all text-fg transition-colors hover:text-metal hover:underline hover:underline-offset-4 focus-visible:text-metal sm:text-4xl"
+            >
+              {EMAIL}
+            </button>
+            {copied && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="pointer-events-none absolute bottom-full left-0 z-20 mb-1 border border-line bg-surface px-3 py-1 font-mono text-label uppercase tracking-[0.16em] text-fg"
+              >
+                Email copied
+              </div>
+            )}
+          </div>
           <div className="mt-8 flex flex-wrap gap-3 font-mono">
             <Magnetic>
               <Button asChild tone="solid">

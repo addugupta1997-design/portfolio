@@ -416,48 +416,22 @@ html.has-cursor .cursor-dot {
   }
 }
 
-/* ── About: portrait placeholder slot (faint technical grid + corner marks) ── */
-.portrait-slot {
-  background-image:
-    linear-gradient(to right, rgb(21 21 21 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(21 21 21 / 0.06) 1px, transparent 1px);
-  background-size: 2rem 2rem;
-}
-
-.portrait-slot::before,
-.portrait-slot::after {
-  content: "";
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-style: solid;
-  border-color: rgb(21 21 21 / 0.35);
-  pointer-events: none;
-}
-
-.portrait-slot::before {
-  top: -1px;
-  right: -1px;
-  border-width: 1px 1px 0 0;
-}
-
-.portrait-slot::after {
-  bottom: -1px;
-  left: -1px;
-  border-width: 0 0 1px 1px;
-}
-
-/* Drop-in slot for the portrait cutout — uncomment the <img> in About.tsx */
+/* Frameless portrait — no border, background, shadow or fade; cutout sits on the section edge */
 .portrait-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 34rem;
+  height: auto;
   object-fit: contain;
-  object-position: bottom;
+  object-position: bottom center;
   filter: grayscale(100%) contrast(1.12);
-  -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+@media (min-width: 1024px) {
+  .portrait-img {
+    max-height: 49rem;
+  }
 }
 
 .spec-trigger {
