@@ -39,11 +39,11 @@ const ROCK_SPOTS = [
 ];
 
 /**
- * Ambient space layer for the Contact section — radial depth from the glow
- * (in Contact.tsx) plus drifting stars, occasional shooting stars and three
- * faint peripheral rocks. Pure canvas 2D; never touches the black hole.
+ * Ambient space layer — drifting stars, shooting stars and faint peripheral
+ * rocks. Pure canvas 2D; the radial glow lives in the hosting section.
+ * `intense` is used by the Hero for a noticeably busier comet field.
  */
-export function ContactSpace({ reduce }: { reduce: boolean }) {
+export function ContactSpace({ reduce, intense = false }: { reduce: boolean; intense?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointer = useRef({ x: 0, y: 0 });
 
@@ -60,7 +60,7 @@ export function ContactSpace({ reduce }: { reduce: boolean }) {
     let frame = 0;
     let last = performance.now();
     let elapsed = 0;
-    let nextShooter = 1.2 + Math.random() * 2;
+    let nextShooter = intense ? 0.3 + Math.random() * 0.8 : 1.2 + Math.random() * 2;
 
     const makeStar = (): Star => ({
       x: Math.random() * width,
@@ -82,7 +82,7 @@ export function ContactSpace({ reduce }: { reduce: boolean }) {
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      stars = Array.from({ length: width < 700 ? 70 : 150 }, makeStar);
+      stars = Array.from({ length: width < 700 ? (intense ? 110 : 70) : intense ? 240 : 150 }, makeStar);
       rocks = ROCK_SPOTS.map((spot, index) => ({
         ...spot,
         phase: index * 2.1,
@@ -127,29 +127,29 @@ export function ContactSpace({ reduce }: { reduce: boolean }) {
       if (!reduce) {
         if (elapsed > nextShooter) {
           shooters.push({
-            x: width * (0.15 + Math.random() * 0.7),
-            y: Math.random() * height * 0.55,
+            x: width * (intense ? 0.05 + Math.random() * 0.85 : 0.15 + Math.random() * 0.7),
+            y: Math.random() * height * (intense ? 0.75 : 0.55),
             life: 1,
-            speed: 200 + Math.random() * 160,
+            speed: (intense ? 280 : 200) + Math.random() * (intense ? 220 : 160),
           });
-          nextShooter = elapsed + 2 + Math.random() * 3;
+          nextShooter = elapsed + (intense ? 0.45 + Math.random() * 0.85 : 2 + Math.random() * 3);
         }
         shooters = shooters.filter((shooter) => shooter.life > 0);
         for (const shooter of shooters) {
           shooter.x += shooter.speed * dt;
           shooter.y += shooter.speed * 0.4 * dt;
-          shooter.life -= dt * 0.45;
-          const tail = 64 * shooter.life;
+          shooter.life -= dt * (intense ? 0.28 : 0.45);
+          const tail = (intense ? 110 : 64) * shooter.life;
           const gradient = context.createLinearGradient(
             shooter.x,
             shooter.y,
             shooter.x - tail,
             shooter.y - tail * 0.4,
           );
-          gradient.addColorStop(0, `rgba(245,245,245,${Math.max(0, shooter.life * 0.7)})`);
+          gradient.addColorStop(0, `rgba(245,245,245,${Math.max(0, shooter.life * (intense ? 0.95 : 0.7))})`);
           gradient.addColorStop(1, "rgba(245,245,245,0)");
           context.strokeStyle = gradient;
-          context.lineWidth = 1;
+          context.lineWidth = intense ? 1.5 : 1;
           context.beginPath();
           context.moveTo(shooter.x, shooter.y);
           context.lineTo(shooter.x - tail, shooter.y - tail * 0.4);
@@ -214,7 +214,7 @@ export function ContactSpace({ reduce }: { reduce: boolean }) {
       window.removeEventListener("pointermove", onPointer);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [reduce]);
+  }, [reduce, intense]);
 
   return <canvas ref={canvasRef} className="contact-space-canvas" aria-hidden="true" />;
 }

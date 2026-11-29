@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ContactSpace } from "@/components/ContactSpace";
 import { HeroVisual } from "@/components/HeroVisual";
 import { Magnetic } from "@/components/Magnetic";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -10,9 +11,39 @@ function signed(value: number) {
 
 export function Hero() {
   const [wireframe, setWireframe] = useState(false);
+  const [reduce, setReduce] = useState(false);
   const hero = useRef<HTMLElement>(null);
   const pointer = useRef({ x: 0, y: 0 });
   const readout = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduce(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  // Parallax for the ambient glow layer (--px/--py), rAF-throttled.
+  useEffect(() => {
+    if (reduce) return;
+    const element = hero.current;
+    if (!element) return;
+    let frame = 0;
+    const onMove = (event: PointerEvent) => {
+      if (frame !== 0) return;
+      frame = requestAnimationFrame(() => {
+        element.style.setProperty("--px", ((event.clientX / window.innerWidth) * 2 - 1).toFixed(3));
+        element.style.setProperty("--py", ((event.clientY / window.innerHeight) * 2 - 1).toFixed(3));
+        frame = 0;
+      });
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      if (frame !== 0) cancelAnimationFrame(frame);
+    };
+  }, [reduce]);
 
   useEffect(() => {
     const section = hero.current;
@@ -57,9 +88,15 @@ export function Hero() {
   }, []);
 
   return (
-    <section ref={hero} id="home" className="flex min-h-svh flex-col px-5 pt-24 pb-6 sm:px-8 lg:px-12">
-      <p className="text-label text-muted uppercase">Independent developer / Creative technologist</p>
-      <div className="mt-8 grid flex-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
+    <section
+      ref={hero}
+      id="home"
+      className="relative flex min-h-svh flex-col overflow-hidden bg-bg px-5 pt-24 pb-6 sm:px-8 lg:px-12"
+    >
+      <ContactSpace reduce={reduce} intense />
+      <div className="contact-glow" aria-hidden="true" />
+      <p className="relative z-10 text-label text-muted uppercase">Independent developer / Creative technologist</p>
+      <div className="relative z-10 mt-8 grid flex-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
         <div className="lg:col-span-7">
           <h1 className="text-display uppercase">
             <span className="block">Designing.</span>
@@ -115,7 +152,7 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <div className="mt-8 flex items-center justify-between gap-4 border-t border-line pt-4 text-label text-muted uppercase">
+      <div className="relative z-10 mt-8 flex items-center justify-between gap-4 border-t border-line pt-4 text-label text-muted uppercase">
         <span>AG.</span>
         <Magnetic>
           <a
